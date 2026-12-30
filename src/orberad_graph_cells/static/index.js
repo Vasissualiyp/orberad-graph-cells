@@ -2,7 +2,7 @@
 // The drawing (layer.js) is imported only when the cells are first turned on.
 
 const OWNER = 'graph-cells';
-const NO_SEAMS = `${OWNER}: this agentctl-core lacks the graph seams; the Cells view is off`;
+const NO_SEAMS = `${OWNER}: this orberad lacks the graph seams; the Cells view is off`;
 
 // whether any of the graphs is where the person can see it
 const onScreen = (graphs) =>

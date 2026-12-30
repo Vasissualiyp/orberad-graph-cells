@@ -3,7 +3,7 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "actl-graph-cells"
+name = "orberad-graph-cells"
 version = "0.1.0"
 description = "Draws the groups of the graph as a map of cells instead of circles."
 readme = "README.md"
@@ -13,7 +13,7 @@ requires-python = ">=3.11"
 dependencies = []
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/actl_graph_cells"]
+packages = ["src/orberad_graph_cells"]
 
 [tool.ruff]
 line-length = 100

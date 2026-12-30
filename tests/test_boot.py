@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from agentctl_core import builtin
-from agentctl_core.kernel.boot import boot
-from agentctl_core.kernel.config import Config
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.testing import plugins
+from orberad import builtin
+from orberad.kernel.boot import boot
+from orberad.kernel.config import Config
+from orberad.kernel.paths import Paths
+from orberad.testing import plugins
 
-from actl_graph_cells import contributor
+from orberad_graph_cells import contributor
 
 ROOT = Path(__file__).resolve().parent.parent
 

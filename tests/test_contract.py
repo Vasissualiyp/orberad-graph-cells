@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import os
 
-from agentctl_core import builtin
-from agentctl_core.kernel.boot import boot
-from agentctl_core.kernel.config import Config
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.testing import web
+from orberad import builtin
+from orberad.kernel.boot import boot
+from orberad.kernel.config import Config
+from orberad.kernel.paths import Paths
+from orberad.testing import web
 
-from actl_graph_cells import STATIC, contributor
+from orberad_graph_cells import STATIC, contributor
 
 
 def booted():
@@ -48,7 +48,7 @@ def test_the_view_is_a_device_setting_that_starts_as_circles():
 def test_a_server_lists_the_setting():
     source = str(STATIC.parent.parent)
     path = os.pathsep.join(filter(None, [source, os.environ.get("PYTHONPATH", "")]))
-    env = {"ACTL_CONTRIB": "actl_graph_cells:contributor", "PYTHONPATH": path}
+    env = {"ORBERAD_CONTRIB": "orberad_graph_cells:contributor", "PYTHONPATH": path}
     with web.ServerProcess("--fixture", "--seed", "0", env=env) as server:
         session = web.pair(server.url, server.pair_link)
         schemas = session.get("/api/settings/schema").json()["schemas"]

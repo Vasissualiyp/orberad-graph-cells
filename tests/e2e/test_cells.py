@@ -13,8 +13,8 @@ import pytest
 
 pytest.importorskip("playwright.sync_api")
 
-from agentctl_core.testing import browser
-from agentctl_core.web.fixture import agent_refs
+from orberad.testing import browser
+from orberad.web.fixture import agent_refs
 from playwright.sync_api import expect
 
 from .conftest import App, get, until
@@ -60,7 +60,7 @@ def inside(point: tuple[float, float], outline: list[list[float]]) -> bool:
 def graph(app: App, size: Any = browser.DESKTOP, theme: str = "light") -> Iterator[Any]:
     """A paired page whose device has chosen the graph view."""
     with app.page(size=size, theme=theme) as page:
-        page.evaluate("() => localStorage.setItem('actl.view', JSON.stringify('graph'))")
+        page.evaluate("() => localStorage.setItem('orberad.view', JSON.stringify('graph'))")
         page.reload()
         page.locator(".graph-svg .nd").first.wait_for()
         yield page

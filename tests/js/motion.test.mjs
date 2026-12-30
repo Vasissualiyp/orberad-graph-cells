@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { CELL, GHOST, powerCells } from '../../src/actl_graph_cells/static/geometry.js';
-import * as m from '../../src/actl_graph_cells/static/motion.js';
+import { CELL, GHOST, powerCells } from '../../src/orberad_graph_cells/static/geometry.js';
+import * as m from '../../src/orberad_graph_cells/static/motion.js';
 
 const site = (id, x, y, r) => ({ id, x, y, w: r * r, R: r + CELL.M });
 const pair = () => powerCells([site('a', 0, 0, 30), site('b', 100, 0, 30)]);

@@ -13,7 +13,7 @@ import pytest
 
 pytest.importorskip("playwright.sync_api")
 
-from agentctl_core.testing import browser, plugins, web
+from orberad.testing import browser, plugins, web
 from playwright.sync_api import expect
 
 from .conftest import until
@@ -21,7 +21,7 @@ from .conftest import until
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def actl(*args: str) -> str:
+def orberad(*args: str) -> str:
     """The command line, run by a person."""
     done = subprocess.run(
         [sys.executable, "-P", "-c", web.PERSON, *args],
@@ -37,7 +37,7 @@ def actl(*args: str) -> str:
 def start(folder: Path) -> dict[str, Any]:
     """A new agent in a folder of its own: one in the folder of another would follow its group."""
     folder.mkdir()
-    out = json.loads(actl("new", "--kind", "fake", "--dir", str(folder), "--json"))
+    out = json.loads(orberad("new", "--kind", "fake", "--dir", str(folder), "--json"))
     return out.get("agent") or out.get("card") or out
 
 
@@ -48,7 +48,7 @@ def test_a_drop_on_open_ground_makes_a_group_with_a_cell(
     one, two = start(tmp_path / "one"), start(tmp_path / "two")
     with web.ServerProcess() as server, browser.browser_page() as page:
         watch = browser.watch_console(page)
-        page.add_init_script("localStorage.setItem('actl.view', JSON.stringify('graph'))")
+        page.add_init_script("localStorage.setItem('orberad.view', JSON.stringify('graph'))")
         page.goto(server.pair_link)
         expect(page.locator(".graph-svg .nd")).to_have_count(2)
         page.keyboard.press("g")

@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { register } from '../../src/actl_graph_cells/static/index.js';
-import { createCells } from '../../src/actl_graph_cells/static/layer.js';
+import { register } from '../../src/orberad_graph_cells/static/index.js';
+import { createCells } from '../../src/orberad_graph_cells/static/layer.js';
 
 // just the parts of a document that the layer uses
 function fakeDocument() {

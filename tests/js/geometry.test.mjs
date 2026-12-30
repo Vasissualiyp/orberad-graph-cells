@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import * as g from '../../src/actl_graph_cells/static/geometry.js';
+import * as g from '../../src/orberad_graph_cells/static/geometry.js';
 
 const site = (id, x, y, r, extra = {}) => ({ id, x, y, w: r * r, R: r + g.CELL.M, ...extra });
 const points = (result, id) => {

@@ -1,6 +1,6 @@
-# actl-graph-cells
+# orberad-graph-cells
 
-Draws the groups of the graph of [agentctl-core](https://github.com/Vasissualiyp/agentctl-core) as a map of cells instead of circles:
+Draws the groups of the graph of [Orberad](https://github.com/Vasissualiyp/orberad) as a map of cells instead of circles:
 every group gets the part of the plane around it.
 
 <img src="docs/screenshots/cells.png" width="800" alt="The graph with Cells on: three groups as rounded cells that meet with narrow gutters">
@@ -35,41 +35,41 @@ fades.
 
 ## What you need
 
-- [agentctl-core](https://github.com/Vasissualiyp/agentctl-core) with plugin interface 1.13 or newer (below 2).
+- [Orberad](https://github.com/Vasissualiyp/orberad) with plugin interface 1.13 or newer (below 2).
 - No programs, services or Python packages. No other plugin.
 
 ## Install
 
-1. [Install agentctl-core](https://github.com/Vasissualiyp/agentctl-core#install).
+1. [Install Orberad](https://github.com/Vasissualiyp/orberad#install).
 2. Add the plugin:
 
    ```sh
-   actl plugin add https://github.com/Vasissualiyp/actl-graph-cells
+   orberad plugin add https://github.com/Vasissualiyp/orberad-graph-cells
    ```
 
-3. Restart the server and reload the page: `actl web restart`.
+3. Restart the server and reload the page: `orberad web restart`.
 4. See that it works: the graph controls have a **Cells** button.
 
 ### From a checkout
 
-Name the folder in the config file in place of `actl plugin add`, then restart the server:
+Name the folder in the config file in place of `orberad plugin add`, then restart the server:
 
 ```toml
 [plugins]
-paths = ["~/src/actl-graph-cells"]
+paths = ["~/src/orberad-graph-cells"]
 ```
 
 ### Update, switch off, remove
 
 ```sh
-actl plugin update graph-cells      # for a plugin added from git
-actl plugin disable graph-cells     # `actl plugin enable graph-cells` turns it on again
-actl plugin remove graph-cells      # keeps your settings; --purge deletes its stored data too
-actl web restart                    # after any of these
+orberad plugin update graph-cells      # for a plugin added from git
+orberad plugin disable graph-cells     # `orberad plugin enable graph-cells` turns it on again
+orberad plugin remove graph-cells      # keeps your settings; --purge deletes its stored data too
+orberad web restart                    # after any of these
 ```
 
 A checkout named in `[plugins] paths` is updated with `git pull` and removed by taking it out of the
-file. More: [plugins in agentctl-core](https://github.com/Vasissualiyp/agentctl-core/blob/main/docs/plugins.md).
+file. More: [plugins in Orberad](https://github.com/Vasissualiyp/orberad/blob/main/docs/plugins.md).
 
 ## Use it
 
@@ -92,7 +92,7 @@ The pictures show made-up data.
 |---|---|---|---|
 | `view` ("Graph map") | device | `circles`, `cells` | `circles` |
 
-It is stored in the browser under `actl.settings.graph-cells`.
+It is stored in the browser under `orberad.settings.graph-cells`.
 
 ## Privacy and security
 
@@ -116,7 +116,7 @@ owner's role. A viewer sees the cells and may switch the view on their own devic
 
 ## Development
 
-In a clone, with agentctl-core and its development tools installed in the environment (no
+In a clone, with Orberad and its development tools installed in the environment (no
 `PYTHONPATH` is needed; the tests load the plugin from `src/` themselves):
 
 ```
@@ -129,7 +129,7 @@ The browser tests need Playwright's Chromium; one of them starts a real server w
 stand-in harness in a private tmux. To try the page by hand over the made-up fleet:
 
 ```
-PYTHONPATH=src ACTL_CONTRIB=actl_graph_cells:contributor actl web serve --fixture
+PYTHONPATH=src ORBERAD_CONTRIB=orberad_graph_cells:contributor orberad web serve --fixture
 ```
 
 ## Licence

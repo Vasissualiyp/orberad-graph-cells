@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { CELL, powerCells } from '../../src/actl_graph_cells/static/geometry.js';
-import { cellPath } from '../../src/actl_graph_cells/static/outline.js';
+import { CELL, powerCells } from '../../src/orberad_graph_cells/static/geometry.js';
+import { cellPath } from '../../src/orberad_graph_cells/static/outline.js';
 
 const site = (id, x, y, r) => ({ id, x, y, w: r * r, R: r + CELL.M });
 const arcs = (d) => [...d.matchAll(/A([\d.]+) [\d.]+ 0 ([01]) 1 (-?[\d.]+) (-?[\d.]+)/g)];
