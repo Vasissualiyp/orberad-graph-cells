@@ -1,5 +1,7 @@
 # orberad-graph-cells
 
+<img src="docs/orberad.svg" align="right" width="72" alt="The logo of Orberad">
+
 Draws the groups of the graph of [Orberad](https://github.com/Vasissualiyp/orberad) as a map of cells instead of circles:
 every group gets the part of the plane around it.
 
