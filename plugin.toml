@@ -1,0 +1,26 @@
+manifest = 1
+id = "graph-cells"
+name = "Graph cells"
+version = "0.1.0"
+description = "Draws the groups of the graph as a map of cells instead of circles."
+license = "AGPL-3.0-or-later"
+
+[requires]
+core = ">=1.13,<2"
+
+[optional]
+
+[python]
+dependencies = []
+
+[system]
+commands = []
+services = []
+
+[uses]
+network = []
+files = []
+programs = []
+
+[entry]
+python = "actl_graph_cells:contributor"
